@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voting Results</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 40px;
+            max-width: 600px;
+            width: 100%;
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 30px;
+            text-align: center;
+            font-size: 2.5em;
+        }
+
+        .results-list {
+            margin-bottom: 30px;
+        }
+
+        .result-item {
+            margin-bottom: 25px;
+            padding: 20px;
+            background-color: #f8f9fa;
+            border-radius: 10px;
+            border-left: 5px solid #667eea;
+        }
+
+        .option-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .option-icon {
+            font-size: 2.5em;
+            margin-right: 15px;
+        }
+
+        .option-name {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #333;
+            flex: 1;
+        }
+
+        .vote-count {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .back-button {
+            display: inline-block;
+            padding: 12px 30px;
+            background-color: #667eea;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+            transition: background-color 0.3s ease;
+            width: 100%;
+            text-align: center;
+        }
+
+        .back-button:hover {
+            background-color: #5568d3;
+        }
+
+        .total-votes {
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 1.1em;
+            color: #666;
+        }
+
+        .total-votes strong {
+            color: #667eea;
+            font-size: 1.3em;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📊 Voting Results</h1>
+
+        <div class="results-list">
+            <div th:if="${votes.size() > 0}">
+                <div class="total-votes">
+                    Total Votes: <strong th:text="${votes.size()}"></strong>
+                </div>
+
+                <div th:each="vote : ${votes}" class="result-item">
+                    <div class="option-header">
+                        <span class="option-icon" th:text="${vote.option == 'Cat' ? '🐱' : '🐶'}"></span>
+                        <span class="option-name" th:text="${vote.option}"></span>
+                        <span class="vote-count" th:text="${vote.voteCount}"></span>
+                    </div>
+
+                    <div style="background-color: #e9ecef; border-radius: 10px; height: 30px; overflow: hidden;">
+                        <div style="background: linear-gradient(90deg, #667eea 0%, #764ba2 100%); height: 100%; border-radius: 10px; width: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold;">
+                            <span th:text="${vote.voteCount} + ' votes'"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div th:if="${votes.isEmpty()}" style="text-align: center; color: #666;">
+                <p>No votes cast yet. Be the first to vote!</p>
+            </div>
+        </div>
+
+        <a href="/" class="back-button">← Back to Voting</a>
+    </div>
+</body>
+</html>

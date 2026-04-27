@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voting App - Cast Your Vote</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 40px;
+            max-width: 600px;
+            width: 100%;
+            text-align: center;
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+        }
+
+        .voting-options {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .vote-button {
+            flex: 1;
+            min-width: 150px;
+            padding: 20px;
+            border: 2px solid #667eea;
+            background-color: white;
+            color: #667eea;
+            font-size: 1.2em;
+            font-weight: bold;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .vote-button:hover {
+            background-color: #667eea;
+            color: white;
+            transform: scale(1.05);
+        }
+
+        .vote-button:active {
+            transform: scale(0.98);
+        }
+
+        .view-results {
+            margin-top: 20px;
+        }
+
+        .results-link {
+            display: inline-block;
+            padding: 12px 30px;
+            background-color: #764ba2;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+            transition: background-color 0.3s ease;
+        }
+
+        .results-link:hover {
+            background-color: #5a3684;
+        }
+
+        .option-icon {
+            font-size: 3em;
+            margin-bottom: 10px;
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🗳️ Voting App</h1>
+        <p style="color: #666; margin-bottom: 30px; font-size: 1.1em;">Which one do you prefer?</p>
+
+        <form method="post" action="/vote">
+            <div class="voting-options">
+                <button type="submit" name="option" value="Cat" class="vote-button">
+                    <span class="option-icon">🐱</span>
+                    Vote for Cat
+                </button>
+                <button type="submit" name="option" value="Dog" class="vote-button">
+                    <span class="option-icon">🐶</span>
+                    Vote for Dog
+                </button>
+            </div>
+        </form>
+
+        <div class="view-results">
+            <a href="/results" class="results-link">View Results 📊</a>
+        </div>
+    </div>
+</body>
+</html>
