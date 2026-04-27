@@ -2,7 +2,6 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: voting-app
-  namespace: voting-app
   labels:
     app: voting-app
 spec:
@@ -25,7 +24,7 @@ spec:
     spec:
       containers:
       - name: voting-app
-        image: IMAGE_URI
+        image: 108703420070.dkr.ecr.eu-north-1.amazonaws.com/votingapp-acr:484bf90b7b877aa6bc7107eeff5886bca2d3276f
         imagePullPolicy: IfNotPresent
         ports:
         - containerPort: 5000
@@ -45,7 +44,7 @@ spec:
             memory: 512Mi
         livenessProbe:
           httpGet:
-            path: /health
+            path: /
             port: 5000
           initialDelaySeconds: 30
           periodSeconds: 10
@@ -53,7 +52,7 @@ spec:
           failureThreshold: 3
         readinessProbe:
           httpGet:
-            path: /health
+            path: /
             port: 5000
           initialDelaySeconds: 15
           periodSeconds: 5
